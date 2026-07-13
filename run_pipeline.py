@@ -164,11 +164,22 @@ def main():
         val_features = val_features.reshape(val_features.shape[0], val_features.shape[1], 1, 1)
         test_features = test_features.reshape(test_features.shape[0], test_features.shape[1], 1, 1)
     elif config['model_type'] in ['lstm', 'gru']:
-        # Reshape for LSTM/GRU
-        input_shape = (10, train_features.shape[1] // 10)
-        train_features = train_features[:, :100].reshape(train_features.shape[0], 10, -1)
-        val_features = val_features[:, :100].reshape(val_features.shape[0], 10, -1)
-        test_features = test_features[:, :100].reshape(test_features.shape[0], 10, -1)
+        # Reshape for LSTM/GRU - create sequence of 10 timesteps
+        n_features = train_features.shape[1]
+        seq_len = 10
+        feature_dim = max(1, n_features // seq_len)
+        input_shape = (seq_len, feature_dim)
+        
+        # Pad features if needed
+        target_size = seq_len * feature_dim
+        if n_features < target_size:
+            train_features = np.pad(train_features, ((0, 0), (0, target_size - n_features)), mode='constant')
+            val_features = np.pad(val_features, ((0, 0), (0, target_size - n_features)), mode='constant')
+            test_features = np.pad(test_features, ((0, 0), (0, target_size - n_features)), mode='constant')
+        
+        train_features = train_features[:, :target_size].reshape(train_features.shape[0], seq_len, feature_dim)
+        val_features = val_features[:, :target_size].reshape(val_features.shape[0], seq_len, feature_dim)
+        test_features = test_features[:, :target_size].reshape(test_features.shape[0], seq_len, feature_dim)
     else:
         input_shape = train_features.shape[1:]
     

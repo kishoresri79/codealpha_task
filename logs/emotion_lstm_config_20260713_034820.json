@@ -1,0 +1,28 @@
+{
+    "model_type": "lstm",
+    "sample_rate": 22050,
+    "n_mfcc": 13,
+    "n_mels": 128,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "num_classes": 8,
+    "batch_size": 32,
+    "epochs": 50,
+    "dropout_rate": 0.3,
+    "learning_rate": 0.001,
+    "augmentation": true,
+    "emotion_labels": [
+        "neutral",
+        "calm",
+        "happy",
+        "sad",
+        "angry",
+        "fearful",
+        "disgust",
+        "surprised"
+    ],
+    "data_dir": "data/raw",
+    "checkpoint_dir": "checkpoints",
+    "log_dir": "logs",
+    "results_dir": "results"
+}

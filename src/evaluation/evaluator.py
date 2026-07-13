@@ -116,11 +116,18 @@ class Evaluator:
         if len(y_pred.shape) > 1 and y_pred.shape[1] > 1:
             y_pred = np.argmax(y_pred, axis=1)
         
-        precision = precision_score(y_true, y_pred, average=None)
-        recall = recall_score(y_true, y_pred, average=None)
-        f1 = f1_score(y_true, y_pred, average=None)
+        precision = precision_score(y_true, y_pred, average=None, zero_division=0)
+        recall = recall_score(y_true, y_pred, average=None, zero_division=0)
+        f1 = f1_score(y_true, y_pred, average=None, zero_division=0)
         
-        x = np.arange(len(emotion_labels))
+        # Use only classes that are present in data
+        n_classes = min(len(emotion_labels), len(precision), len(recall), len(f1))
+        precision = precision[:n_classes]
+        recall = recall[:n_classes]
+        f1 = f1[:n_classes]
+        emotion_labels = emotion_labels[:n_classes]
+        
+        x = np.arange(n_classes)
         width = 0.25
         
         plt.figure(figsize=(12, 6))
