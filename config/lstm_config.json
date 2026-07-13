@@ -1,0 +1,27 @@
+{
+  "model_type": "lstm",
+  "input_shape": [100, 13],
+  "num_classes": 8,
+  "dropout_rate": 0.3,
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "epochs": 50,
+  "validation_split": 0.2,
+  "sample_rate": 22050,
+  "n_mfcc": 13,
+  "n_fft": 2048,
+  "hop_length": 512,
+  "augmentation": true,
+  "data_split_ratio": [0.7, 0.15, 0.15],
+  "emotion_labels": [
+    "neutral",
+    "calm",
+    "happy",
+    "sad",
+    "angry",
+    "fearful",
+    "disgust",
+    "surprised"
+  ],
+  "description": "LSTM model using MFCC features for emotion recognition"
+}
